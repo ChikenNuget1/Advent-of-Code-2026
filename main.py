@@ -71,4 +71,41 @@ def day2():
         current = next
     print(total)
 
-day2()
+
+def day3():
+    with open("3.txt", "r", encoding="utf-8") as f:
+        lines = [list(line) for line in f.read().splitlines()]
+
+    trees = set()
+
+    for y in range(len(lines)):
+        for x in range(len(lines[y])):
+            if lines[y][x] == "#":
+                trees.add((x, y))
+
+    total = 0
+
+    for x1, y1 in trees:
+        for x2, y2 in trees:
+            dx = x2 - x1
+            dy = y2 - y1
+            
+            if dx == 0 and dy == 0:
+                continue
+
+            c = (x1 - dy, y1 + dx)
+            d = (x2 - dy, y2 + dx)
+
+            if c in trees and d in trees:
+                total += 1
+
+            c = (x1 + dy, y1 - dx)
+            d = (x2 + dy, y2 - dx)
+
+            if c in trees and d in trees:
+                total += 1
+
+    print(total // 8)
+
+
+day3()
