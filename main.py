@@ -108,4 +108,63 @@ def day3():
     print(total // 8)
 
 
-day3()
+def day4():
+    with open("4.txt", "r", encoding="utf-8") as f:
+        lines=f.read().splitlines()
+
+    lines = "".join(lines)
+    total = 0
+
+    # Part one
+    """for barcode in lines:
+        n = len(barcode)
+
+        for k in range(1, n+1):
+            hashmap = {}
+
+            valid = True
+
+            for i, char in enumerate(barcode):
+                if char == "?":
+                    continue
+
+                pos = i % k
+
+                if pos in hashmap and hashmap[pos] != char:
+                    valid = False
+                    break
+
+                hashmap[pos] = char
+
+            if valid:
+                total += k
+                break"""
+
+    # Part 2
+    n = len(lines)
+    
+    for k in range(1, n+1):
+        hashmap = {}
+
+        valid = True
+
+        for i, char in enumerate(lines):
+            if char == "?":
+                continue
+
+            pos = i % k
+
+            if pos in hashmap and hashmap[pos] != char:
+                valid = False
+                break
+
+            hashmap[pos] = char
+
+        if valid:
+            total += k
+            break
+
+    print(total)
+
+
+day4()
